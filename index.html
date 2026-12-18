@@ -245,15 +245,15 @@
   .float-sparkle{position:absolute;color:rgba(255,217,160,.75);animation:rise linear infinite;pointer-events:none;text-shadow:0 0 10px rgba(255,217,160,.8)}
 
   /* maskot kucing chibi */
-  #mascot{position:fixed;left:12px;bottom:max(68px,calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
-    z-index:65;width:84px;height:84px;border:0;background:none;padding:0;min-height:44px;
+  #mascot{position:fixed;left:10px;bottom:max(64px,calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+    z-index:65;width:156px;height:156px;border:0;background:none;padding:0;min-height:44px;
     filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
   #mascot svg{width:100%;height:100%;display:block;overflow:visible;animation:mascotJump 2.3s ease-in-out infinite;transform-origin:50% 92%}
-  @keyframes mascotJump{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-11px) scale(.97,1.04)}
-    48%{transform:translateY(0) scale(1.07,.9)}62%{transform:translateY(-4px) scale(.99,1.02)}76%{transform:translateY(0) scale(1.03,.96)}}
+  @keyframes mascotJump{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-17px) scale(.97,1.04)}
+    48%{transform:translateY(0) scale(1.07,.9)}62%{transform:translateY(-6px) scale(.99,1.02)}76%{transform:translateY(0) scale(1.03,.96)}}
   #mascot.boing svg{animation:mascotBoing .65s cubic-bezier(.2,1.8,.4,1)}
-  @keyframes mascotBoing{0%{transform:scale(1,1)}30%{transform:translateY(-22px) scale(.9,1.12) rotate(-5deg)}
-    55%{transform:translateY(0) scale(1.16,.82)}75%{transform:translateY(-8px) scale(.96,1.06) rotate(4deg)}100%{transform:scale(1,1)}}
+  @keyframes mascotBoing{0%{transform:scale(1,1)}30%{transform:translateY(-32px) scale(.9,1.12) rotate(-5deg)}
+    55%{transform:translateY(0) scale(1.16,.82)}75%{transform:translateY(-12px) scale(.96,1.06) rotate(4deg)}100%{transform:scale(1,1)}}
   #mascot .eye{transform-box:fill-box;transform-origin:center;animation:blinkEyes 4.2s ease-in-out infinite}
   @keyframes blinkEyes{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
   #mascot .blush{transform-box:fill-box;transform-origin:center;animation:blushPulse 2.3s ease-in-out infinite}
@@ -263,13 +263,13 @@
   #mascot .paw-wave{transform-box:fill-box;transform-origin:20% 85%;animation:pawWave 1.15s ease-in-out infinite alternate}
   @keyframes pawWave{from{transform:rotate(-9deg)}to{transform:rotate(17deg)}}
   #mascot .held-heart{transform-box:fill-box;transform-origin:center;animation:beat 1.5s ease-in-out infinite}
-  #mascotBubble{position:fixed;left:88px;bottom:max(122px,calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
-    z-index:65;max-width:min(190px,52vw);background:#fff6f8;color:#a4133c;font-weight:800;font-size:.86rem;line-height:1.35;
-    padding:9px 13px;border-radius:16px 16px 16px 4px;box-shadow:0 12px 28px rgba(0,0,0,.4);pointer-events:none;
+  #mascotBubble{position:fixed;left:166px;bottom:max(184px,calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+    z-index:65;max-width:min(210px,52vw);background:#fff6f8;color:#a4133c;font-weight:800;font-size:.95rem;line-height:1.35;
+    padding:11px 15px;border-radius:18px 18px 18px 4px;box-shadow:0 12px 28px rgba(0,0,0,.4);pointer-events:none;
     transform-origin:0 100%}
   #mascotBubble.pop{animation:bubblePop .45s cubic-bezier(.2,1.7,.4,1)}
   @keyframes bubblePop{0%{transform:scale(.55) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-  @media(max-width:420px){#mascot{width:70px;height:70px}#mascotBubble{left:74px;bottom:max(112px,calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));font-size:.8rem}}
+  @media(max-width:640px){#mascot{width:126px;height:126px}#mascotBubble{left:136px;bottom:max(154px,calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));font-size:.86rem;max-width:min(190px,54vw)}}
 
   /* tombol jelly + kartu bergoyang */
   @keyframes jelly{0%{transform:scale(1,1)}25%{transform:scale(1.09,.88)}45%{transform:scale(.93,1.08)}
