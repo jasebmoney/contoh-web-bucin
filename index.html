@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Untuk Kamu ♥</title>
+<meta name="description" content="Sebuah halaman kecil khusus untukmu: surat, kenangan, dan satu pertanyaan penting." />
+<meta property="og:title" content="Untuk Kamu ♥" />
+<meta property="og:description" content="Sebuah halaman kecil khusus untukmu: surat, kenangan, dan satu pertanyaan penting." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070d24; --bg2:#0d1638; --panel:rgba(255,255,255,.055); --panel2:rgba(255,255,255,.09);
+    --line:rgba(255,183,205,.22); --ink:#fff6f8; --muted:#c7c9e8; --pink:#ff7aa8; --rose:#ff4d7e;
+    --deep:#c9184a; --gold:#ffd9a0; --violet:#9d8cff;
+    --serif:"Playfair Display",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,sans-serif; --hand:"Caveat",cursive;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:
+      radial-gradient(1100px 600px at 85% -5%,rgba(157,140,255,.28),transparent 60%),
+      radial-gradient(900px 700px at -10% 30%,rgba(255,77,126,.16),transparent 60%),
+      radial-gradient(900px 800px at 110% 75%,rgba(64,110,255,.18),transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 45%,#120a2e);
+    color:var(--ink);font-family:var(--sans);overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  body.locked{overflow:hidden}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  ::selection{background:var(--rose);color:#fff}
+
+  /* ---------- langit bintang ---------- */
+  #sky{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+  .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.25)}}
+  .shoot{position:absolute;width:110px;height:2px;border-radius:2px;pointer-events:none;
+    background:linear-gradient(90deg,#fff,rgba(255,183,205,0));transform:rotate(-24deg);animation:shoot 1.4s ease-out forwards}
+  @keyframes shoot{from{opacity:1;translate:0 0}to{opacity:0;translate:-340px 150px}}
+  .float-heart{position:absolute;color:rgba(255,122,168,.5);animation:rise linear infinite;pointer-events:none}
+  @keyframes rise{from{transform:translateY(20px) rotate(-8deg);opacity:0}12%{opacity:.8}to{transform:translateY(-105vh) rotate(14deg);opacity:0}}
+
+  main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 20px 40px}
+  section{padding:64px 0 8px}
+  .kicker{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--pink);text-align:center;margin:0 0 10px}
+  h2{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,7vw,3.1rem);line-height:1.08;text-align:center;margin:0 0 14px}
+  h2 em{font-style:italic;color:var(--pink)}
+  .sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 34px;line-height:1.7;font-size:1.02rem}
+  .divider{display:flex;align-items:center;gap:14px;max-width:340px;margin:26px auto 0;color:var(--pink)}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 32px;
+    font-size:1.05rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--rose),var(--deep));
+    box-shadow:0 12px 32px rgba(255,77,126,.4),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .18s,box-shadow .18s}
+  .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 18px 40px rgba(255,77,126,.5)}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+  .btn.small{padding:11px 22px;font-size:.95rem}
+
+  /* ---------- sampul ---------- */
+  #cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:28px 22px;transition:opacity .9s ease,visibility .9s;
+    background:
+      radial-gradient(700px 480px at 50% 12%,rgba(255,77,126,.28),transparent 65%),
+      radial-gradient(800px 600px at 90% 95%,rgba(157,140,255,.3),transparent 60%),
+      linear-gradient(180deg,#050a20,#0d1638 55%,#1a0b33)}
+  #cover.gone{opacity:0;visibility:hidden;pointer-events:none}
+  .moon{width:92px;height:92px;margin-bottom:8px;filter:drop-shadow(0 0 26px rgba(255,217,160,.55));animation:bob 4.5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+  #cover .for{letter-spacing:.4em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--gold);margin:14px 0 6px}
+  #cover h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.2rem,14vw,6rem);line-height:1;margin:0}
+  #cover h1 em{font-style:italic;background:linear-gradient(120deg,var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  #cover p{color:var(--muted);max-width:440px;line-height:1.75;margin:20px 0 34px;font-size:1.05rem}
+  .pulse-heart{animation:beat 1.5s ease-in-out infinite;display:inline-block}
+  @keyframes beat{0%,100%{transform:scale(1)}18%{transform:scale(1.22)}36%{transform:scale(.96)}54%{transform:scale(1.14)}}
+  #cover .hint{margin-top:20px;font-size:.85rem;color:rgba(199,201,232,.75)}
+
+  /* ---------- tombol musik ---------- */
+  #musicBtn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:60;
+    display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(10,16,44,.72);backdrop-filter:blur(10px);color:var(--ink);
+    padding:10px 16px;font-weight:700;font-size:.88rem}
+  #musicBtn .bars{display:flex;gap:2.5px;align-items:flex-end;height:14px}
+  #musicBtn .bars i{width:3px;border-radius:2px;background:var(--pink);height:5px}
+  #musicBtn.playing .bars i{animation:eq .7s ease-in-out infinite alternate}
+  #musicBtn.playing .bars i:nth-child(2){animation-delay:.18s}
+  #musicBtn.playing .bars i:nth-child(3){animation-delay:.36s}
+  @keyframes eq{from{height:4px}to{height:14px}}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:30px}
+  .hero .hello{font-family:var(--hand);font-size:clamp(1.9rem,7vw,2.6rem);color:var(--gold);margin:0}
+  .hero h2{font-size:clamp(2.7rem,10vw,4.6rem)}
+  .hero p{color:var(--muted);line-height:1.8;max-width:520px;font-size:1.08rem;margin:6px 0 30px}
+  .scroll-cue{margin-top:44px;background:none;border:0;color:var(--muted);font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  .scroll-cue span{display:block;font-size:1.3rem;margin-top:6px;animation:bob 2s ease-in-out infinite;color:var(--pink)}
+
+  /* ---------- surat ---------- */
+  .letter{background:linear-gradient(165deg,rgba(255,246,240,.97),rgba(255,228,236,.95));color:#40222e;
+    border-radius:22px;padding:38px 30px 30px;max-width:640px;margin:0 auto;position:relative;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);transform:rotate(-.6deg)}
+  .letter::before{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(201,24,74,.35);border-radius:16px;pointer-events:none}
+  .letter .dear{font-family:var(--hand);font-size:2rem;color:var(--deep);margin:0 0 14px}
+  .letter .body{font-size:1.06rem;line-height:1.95;min-height:250px;white-space:pre-wrap}
+  .letter .body::after{content:"▍";color:var(--rose);animation:blink .8s steps(1) infinite}
+  .letter.done .body::after{content:""}
+  @keyframes blink{50%{opacity:0}}
+  .letter .sign{font-family:var(--hand);font-size:1.9rem;color:var(--deep);text-align:right;margin:18px 0 0;opacity:0;transition:opacity .8s}
+  .letter.done .sign{opacity:1}
+  .row-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+  /* ---------- polaroid ---------- */
+  .polaroids{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:680px;margin:0 auto}
+  .polaroid{background:#fffdf8;border:0;padding:12px 12px 8px;border-radius:6px;text-align:center;width:100%;
+    box-shadow:0 22px 44px rgba(0,0,0,.45);transition:transform .3s;color:#40222e}
+  .polaroid:nth-child(odd){transform:rotate(-2.4deg)}
+  .polaroid:nth-child(even){transform:rotate(2deg) translateY(14px)}
+  .polaroid:hover{transform:rotate(0) scale(1.04);z-index:2;position:relative}
+  .polaroid svg{width:100%;height:auto;display:block;border-radius:3px}
+  .polaroid figcaption{font-family:var(--hand);font-size:1.45rem;padding:8px 2px 4px;line-height:1.15}
+  figure{margin:0}
+  @media(max-width:520px){.polaroids{gap:14px}.polaroid figcaption{font-size:1.15rem}}
+
+  /* lightbox */
+  #lightbox{position:fixed;inset:0;z-index:70;background:rgba(3,6,20,.9);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+  #lightbox.open{display:flex}
+  #lightbox .frame{background:#fffdf8;padding:16px 16px 10px;border-radius:8px;max-width:min(92vw,460px);width:100%;
+    box-shadow:0 40px 90px rgba(0,0,0,.6);transform:rotate(-1deg);color:#40222e;text-align:center}
+  #lightbox .frame svg{width:100%;height:auto;display:block}
+  #lightbox .cap{font-family:var(--hand);font-size:1.8rem;padding:10px 0 4px}
+  #lightbox .nav{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+
+  /* ---------- kartu alasan ---------- */
+  .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:760px;margin:0 auto}
+  @media(max-width:640px){.reasons{grid-template-columns:repeat(2,1fr)}}
+  .flip{perspective:900px;background:none;border:0;padding:0;height:190px}
+  .flip .inner{display:block;position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .flip.flipped .inner{transform:rotateY(180deg)}
+  .flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center}
+  .flip .front{background:linear-gradient(150deg,rgba(255,122,168,.22),rgba(157,140,255,.18));border:1px solid var(--line)}
+  .flip .front .num{font-family:var(--serif);font-size:2.4rem;font-weight:900;color:var(--pink)}
+  .flip .front small{color:var(--muted);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem}
+  .flip .back{background:linear-gradient(150deg,var(--rose),var(--deep));transform:rotateY(180deg);
+    font-weight:700;line-height:1.55;font-size:1rem;box-shadow:0 18px 36px rgba(255,77,126,.35)}
+
+  /* ---------- penghitung hari ---------- */
+  .counter-card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:38px 26px;
+    max-width:660px;margin:0 auto;text-align:center;backdrop-filter:blur(6px)}
+  .big-days{font-family:var(--serif);font-weight:900;font-size:clamp(4.2rem,17vw,7rem);line-height:1;
+    background:linear-gradient(120deg,#fff,var(--pink) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .big-days-label{letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--muted);font-size:.8rem;margin-top:6px}
+  .hms{display:flex;justify-content:center;gap:12px;margin:28px 0 6px;flex-wrap:wrap}
+  .hms div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;min-width:82px;padding:12px 8px}
+  .hms b{font-size:1.7rem;display:block;font-variant-numeric:tabular-nums}
+  .hms span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .date-pick{margin-top:24px;color:var(--muted);font-size:.95rem;line-height:2}
+  .date-pick input[type="date"]{background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--ink);
+    border-radius:12px;padding:10px 14px;font-family:inherit;font-size:1rem;min-height:46px}
+  #counterMsg{color:var(--gold);font-family:var(--hand);font-size:1.55rem;margin:14px 0 0;min-height:1.4em}
+
+  /* ---------- meteran sayang ---------- */
+  .meter-card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:38px 26px;
+    max-width:660px;margin:0 auto;text-align:center}
+  .meter-pct{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,14vw,5.4rem);line-height:1;color:var(--pink);
+    text-shadow:0 0 34px rgba(255,77,126,.55);font-variant-numeric:tabular-nums}
+  .meter-track{height:30px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid var(--line);
+    overflow:hidden;margin:24px 0 10px;position:relative}
+  .meter-fill{height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--violet),var(--rose),var(--gold),var(--rose));
+    background-size:200% 100%;transition:width .12s linear;box-shadow:0 0 24px rgba(255,77,126,.7)}
+  #meterMsg{min-height:1.6em;color:var(--muted);font-weight:600;margin:8px 0 20px}
+  #holdBtn{user-select:none;-webkit-user-select:none;touch-action:none;font-size:1.15rem;padding:18px 38px}
+  #holdBtn.holding{transform:scale(.94)}
+
+  /* ---------- gombalan & kupon ---------- */
+  .gombal{background:linear-gradient(150deg,rgba(157,140,255,.2),rgba(255,122,168,.16));border:1px solid var(--line);
+    border-radius:28px;padding:36px 28px;max-width:660px;margin:0 auto;text-align:center}
+  #gombalText{font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,5.4vw,1.8rem);line-height:1.5;min-height:2.6em;
+    display:flex;align-items:center;justify-content:center;margin:0 0 24px}
+  .coupons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:26px auto 0}
+  @media(max-width:640px){.coupons{grid-template-columns:1fr}}
+  .coupon{position:relative;border:2px dashed rgba(255,183,205,.55);border-radius:18px;background:rgba(255,255,255,.05);
+    padding:22px 16px;text-align:center;color:var(--ink);overflow:hidden;transition:transform .2s}
+  .coupon:hover{transform:translateY(-3px)}
+  .coupon b{font-family:var(--serif);font-size:1.25rem;display:block;margin-bottom:6px}
+  .coupon span{color:var(--muted);font-size:.92rem;line-height:1.55;display:block}
+  .coupon .stamp{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    font-weight:900;letter-spacing:.24em;color:var(--gold);font-size:1.3rem;transform:rotate(-12deg);
+    text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  .coupon.used{opacity:.75}
+  .coupon.used .stamp{display:flex}
+  .coupon.used b,.coupon.used span{filter:blur(.4px)}
+
+  /* ---------- linimasa ---------- */
+  .timeline{max-width:600px;margin:0 auto;position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--pink),var(--violet),var(--gold));border-radius:2px;opacity:.6}
+  .t-item{position:relative;padding:0 0 30px}
+  .t-item::before{content:"♥";position:absolute;left:-34px;top:0;width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--deep));display:flex;align-items:center;justify-content:center;
+    font-size:.72rem;color:#fff;box-shadow:0 0 16px rgba(255,77,126,.6)}
+  .t-item h3{margin:0 0 4px;font-family:var(--serif);font-size:1.35rem}
+  .t-item .when{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.08em}
+  .t-item p{color:var(--muted);line-height:1.7;margin:6px 0 0}
+
+  /* ---------- pertanyaan ---------- */
+  .ask-card{background:linear-gradient(160deg,rgba(255,77,126,.16),rgba(157,140,255,.14));border:1px solid var(--line);
+    border-radius:32px;padding:42px 22px 34px;max-width:680px;margin:0 auto;text-align:center;position:relative;overflow:hidden}
+  .ask-card h2{margin-bottom:8px}
+  #arena{position:relative;height:230px;margin-top:10px}
+  #yesBtn{position:absolute;left:50%;top:26px;transform:translateX(-118%);transition:transform .25s;z-index:2}
+  #noBtn{position:absolute;left:50%;top:26px;transform:translateX(18%);transition:left .22s,top .22s,transform .22s;
+    background:rgba(255,255,255,.1);border:1px solid var(--line);color:var(--ink);box-shadow:none;white-space:nowrap}
+  #askMsg{min-height:1.7em;color:var(--gold);font-family:var(--hand);font-size:1.6rem;margin:4px 0 0}
+  #celebrate{display:none;padding:8px 6px 4px}
+  #celebrate.show{display:block;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  #celebrate .big-heart{font-size:4.6rem;color:var(--rose);text-shadow:0 0 44px rgba(255,77,126,.8)}
+  #celebrate h3{font-family:var(--serif);font-size:2rem;margin:8px 0 8px}
+  #celebrate p{color:var(--muted);line-height:1.75;max-width:440px;margin:0 auto}
+
+  /* ---------- penutup ---------- */
+  .closing{text-align:center;padding-bottom:70px}
+  .closing .big-heart{font-size:5rem;color:var(--rose);text-shadow:0 0 50px rgba(255,77,126,.75)}
+  .closing p{color:var(--muted);line-height:1.85;max-width:520px;margin:16px auto 28px;font-size:1.05rem}
+  #hugCount{font-family:var(--hand);font-size:1.6rem;color:var(--gold);min-height:1.5em;margin-top:18px}
+  footer{position:relative;z-index:1;text-align:center;color:rgba(199,201,232,.6);font-size:.85rem;padding:0 20px 34px}
+
+  .burst-heart{position:fixed;z-index:80;pointer-events:none;color:var(--rose);animation:burst 1.15s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(.4);opacity:0}}
+  .confetti-heart{position:fixed;top:-40px;z-index:80;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(112vh) rotate(560deg);opacity:.15}}
+
+  .reveal{opacity:1;transform:none}
+
+  /* ---------- efek lucu menggemaskan ---------- */
+  section{position:relative}
+  .float-sparkle{position:absolute;color:rgba(255,217,160,.75);animation:rise linear infinite;pointer-events:none;text-shadow:0 0 10px rgba(255,217,160,.8)}
+
+  /* maskot kucing chibi */
+  #mascot{position:fixed;left:12px;bottom:max(68px,calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+    z-index:65;width:84px;height:84px;border:0;background:none;padding:0;min-height:44px;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+  #mascot svg{width:100%;height:100%;display:block;overflow:visible;animation:mascotJump 2.3s ease-in-out infinite;transform-origin:50% 92%}
+  @keyframes mascotJump{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-11px) scale(.97,1.04)}
+    48%{transform:translateY(0) scale(1.07,.9)}62%{transform:translateY(-4px) scale(.99,1.02)}76%{transform:translateY(0) scale(1.03,.96)}}
+  #mascot.boing svg{animation:mascotBoing .65s cubic-bezier(.2,1.8,.4,1)}
+  @keyframes mascotBoing{0%{transform:scale(1,1)}30%{transform:translateY(-22px) scale(.9,1.12) rotate(-5deg)}
+    55%{transform:translateY(0) scale(1.16,.82)}75%{transform:translateY(-8px) scale(.96,1.06) rotate(4deg)}100%{transform:scale(1,1)}}
+  #mascot .eye{transform-box:fill-box;transform-origin:center;animation:blinkEyes 4.2s ease-in-out infinite}
+  @keyframes blinkEyes{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
+  #mascot .blush{transform-box:fill-box;transform-origin:center;animation:blushPulse 2.3s ease-in-out infinite}
+  @keyframes blushPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.18)}}
+  #mascot .tail{transform-box:fill-box;transform-origin:8% 90%;animation:tailWag 1.6s ease-in-out infinite alternate}
+  @keyframes tailWag{from{transform:rotate(-7deg)}to{transform:rotate(13deg)}}
+  #mascot .paw-wave{transform-box:fill-box;transform-origin:20% 85%;animation:pawWave 1.15s ease-in-out infinite alternate}
+  @keyframes pawWave{from{transform:rotate(-9deg)}to{transform:rotate(17deg)}}
+  #mascot .held-heart{transform-box:fill-box;transform-origin:center;animation:beat 1.5s ease-in-out infinite}
+  #mascotBubble{position:fixed;left:88px;bottom:max(122px,calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+    z-index:65;max-width:min(190px,52vw);background:#fff6f8;color:#a4133c;font-weight:800;font-size:.86rem;line-height:1.35;
+    padding:9px 13px;border-radius:16px 16px 16px 4px;box-shadow:0 12px 28px rgba(0,0,0,.4);pointer-events:none;
+    transform-origin:0 100%}
+  #mascotBubble.pop{animation:bubblePop .45s cubic-bezier(.2,1.7,.4,1)}
+  @keyframes bubblePop{0%{transform:scale(.55) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+  @media(max-width:420px){#mascot{width:70px;height:70px}#mascotBubble{left:74px;bottom:max(112px,calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));font-size:.8rem}}
+
+  /* tombol jelly + kartu bergoyang */
+  @keyframes jelly{0%{transform:scale(1,1)}25%{transform:scale(1.09,.88)}45%{transform:scale(.93,1.08)}
+    65%{transform:scale(1.05,.95)}82%{transform:scale(.98,1.02)}100%{transform:scale(1,1)}}
+  .btn:active{animation:jelly .45s ease}
+  #yesBtn:active,#noBtn:active,#holdBtn:active{animation:none}
+  .jellying{animation:jelly .45s ease!important}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.2deg) scale(1.02)}55%{transform:rotate(2deg) scale(1.02)}80%{transform:rotate(-1deg)}}
+  .polaroid:hover,.coupon:hover{animation:wiggle .55s ease}
+  .flip:hover .front{animation:wiggle .55s ease}
+  .wiggling{animation:wiggle .55s ease!important}
+
+  /* stiker berputar pelan */
+  .deco-sticker{position:absolute;pointer-events:none;z-index:0;line-height:1;
+    filter:drop-shadow(0 6px 14px rgba(255,77,126,.45))}
+  .spin-slow{animation:spinSlow 9s linear infinite}
+  .spin-rev{animation:spinSlow 12s linear infinite reverse}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .bounce-soft{animation:bob 3.2s ease-in-out infinite}
+
+  /* partikel ketuk layar + sparkle guliran */
+  .tap-heart{position:fixed;z-index:82;pointer-events:none;line-height:1;animation:tapFloat .95s ease-out forwards}
+  @keyframes tapFloat{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}
+    100%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));opacity:0}}
+  .scroll-sparkle{position:fixed;z-index:54;pointer-events:none;line-height:1;color:var(--gold);
+    text-shadow:0 0 12px rgba(255,217,160,.9);animation:sparklePop .85s ease-out forwards}
+  @keyframes sparklePop{0%{transform:scale(.2) rotate(0);opacity:0}35%{opacity:1}
+    100%{transform:scale(1.25) rotate(120deg) translateY(-26px);opacity:0}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="sky" aria-hidden="true"></div>
+
+<!-- maskot kucing chibi + gelembung chat -->
+<div id="mascotBubble" aria-hidden="true">hai sayang ♡</div>
+<button id="mascot" type="button" aria-label="Maskot kucing lucu, ketuk untuk menyapa">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <path class="tail" d="M88 96 q26-4 22-30 q-2-14-14-16 q10 12 4 24 q-5 10-16 12z" fill="#ffe3ec" stroke="#f2a7c3" stroke-width="2.5"/>
+    <ellipse cx="60" cy="102" rx="27" ry="15" fill="#fff6f0" stroke="#f2a7c3" stroke-width="2.5"/>
+    <path d="M28 42 L22 12 q-1-6 5-4 l24 12z" fill="#fff6f0" stroke="#f2a7c3" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M92 42 L98 12 q1-6-5-4 l-24 12z" fill="#fff6f0" stroke="#f2a7c3" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M31 36 L27 19 l15 8z" fill="#ffb7cd"/>
+    <path d="M89 36 L93 19 l-15 8z" fill="#ffb7cd"/>
+    <ellipse cx="60" cy="62" rx="39" ry="35" fill="#fffaf5" stroke="#f2a7c3" stroke-width="2.5"/>
+    <path d="M46 31 q3 6 0 10 M60 28 q3 6 0 10 M74 31 q3 6 0 10" stroke="#f2a7c3" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="eye"><ellipse cx="44" cy="60" rx="5.5" ry="7.5" fill="#40222e"/><circle cx="46" cy="57" r="2" fill="#fff"/></g>
+    <g class="eye"><ellipse cx="76" cy="60" rx="5.5" ry="7.5" fill="#40222e"/><circle cx="78" cy="57" r="2" fill="#fff"/></g>
+    <ellipse class="blush" cx="33" cy="72" rx="8" ry="5" fill="#ff8fab"/>
+    <ellipse class="blush" cx="87" cy="72" rx="8" ry="5" fill="#ff8fab"/>
+    <path d="M57 69 q3-2.4 6 0 q-1 3.4-3 3.4 q-2 0-3-3.4z" fill="#ff4d7e"/>
+    <path d="M60 73 q0 5-6 5 M60 73 q0 5 6 5" stroke="#a4133c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M14 64 h14 M16 74 l13-3 M106 64 H92 M104 74 l-13-3" stroke="#e8a2bb" stroke-width="2.2" stroke-linecap="round"/>
+    <g class="paw-wave"><ellipse cx="97" cy="86" rx="9" ry="12" fill="#fff6f0" stroke="#f2a7c3" stroke-width="2.5" transform="rotate(24 97 86)"/>
+      <circle cx="100" cy="79" r="2.4" fill="#ffb7cd"/><circle cx="94" cy="81" r="2" fill="#ffb7cd"/></g>
+    <ellipse cx="24" cy="94" rx="9" ry="11" fill="#fff6f0" stroke="#f2a7c3" stroke-width="2.5" transform="rotate(-18 24 94)"/>
+    <path class="held-heart" d="M60 92 c-3.4-6.4-14-4.4-14 2.2 c0 5.4 7.6 8.8 14 14 c6.4-5.2 14-8.6 14-14 c0-6.6-10.6-8.6-14-2.2z" fill="#ff4d7e"/>
+  </svg>
+</button>
+
+<button id="musicBtn" type="button" aria-pressed="false" aria-label="Nyalakan atau matikan musik">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicLabel">Musik mati</span>
+</button>
+
+<!-- ============ SAMPUL ============ -->
+<div id="cover">
+  <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="moonG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9c4"/><stop offset="1" stop-color="#ffb7cd"/></linearGradient></defs>
+    <path d="M68 8a42 42 0 1 0 24 66A34 34 0 0 1 68 8z" fill="url(#moonG)"/>
+    <path d="M74 22l2.2 5.4L81.6 29.6l-5.4 2.2L74 37.2l-2.2-5.4-5.4-2.2 5.4-2.2z" fill="#ffd9a0"/>
+    <circle cx="88" cy="52" r="2.6" fill="#fff"/>
+  </svg>
+  <p class="for">Sebuah halaman kecil, khusus untuk</p>
+  <h1><em>Kamu</em></h1>
+  <p>Ada surat, foto-foto kenangan, dan satu pertanyaan penting di dalamnya. Bukanya pelan-pelan saja, sambil senyum.</p>
+  <button class="btn" id="openBtn" type="button"><span class="pulse-heart">♥</span> Buka Halamannya</button>
+  <p class="hint">Nyalakan suara HP-mu, ada musik lembutnya</p>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="atas">
+    <span class="deco-sticker spin-slow" style="top:56px;left:2%;font-size:2rem;color:var(--pink)" aria-hidden="true">✿</span>
+    <span class="deco-sticker spin-rev" style="top:110px;right:2%;font-size:1.7rem;color:var(--gold)" aria-hidden="true">✦</span>
+    <span class="deco-sticker bounce-soft" style="bottom:120px;right:5%;font-size:1.9rem;color:var(--rose)" aria-hidden="true">♥</span>
+    <span class="deco-sticker spin-rev" style="bottom:170px;left:4%;font-size:1.4rem;color:var(--violet)" aria-hidden="true">★</span>
+    <p class="hello">halo, sayangku…</p>
+    <h2>Di antara miliaran bintang,<br /><em>aku menemukanmu.</em></h2>
+    <p>Halaman ini kubuat karena kata “sayang” saja rasanya kurang. Jadi kubuatkan satu tempat kecil di internet, isinya cuma tentang kita berdua.</p>
+    <button class="btn" type="button" data-scroll="#surat">Mulai Baca Suratnya ♥</button>
+    <button class="scroll-cue" type="button" data-scroll="#surat">Gulir ke bawah<span>⌄</span></button>
+  </section>
+
+  <!-- ============ SURAT ============ -->
+  <section id="surat" class="reveal">
+    <p class="kicker">Bab Satu</p>
+    <h2>Surat yang <em>kutulis</em> untukmu</h2>
+    <p class="sub">Tidak pakai kertas, tidak pakai perangko. Tapi setiap hurufnya kutulis sambil memikirkan senyummu.</p>
+    <div class="letter" id="letter">
+      <p class="dear">Untuk Kamu,</p>
+      <div class="body" id="letterBody" aria-live="polite"></div>
+      <p class="sign">— dari Aku, yang selalu memilihmu ♥</p>
+    </div>
+    <div class="row-btns">
+      <button class="btn ghost small" id="replayLetter" type="button">↺ Putar Ulang Surat</button>
+      <button class="btn ghost small" id="skipLetter" type="button">Tampilkan Semua</button>
+    </div>
+    <div class="divider">♥</div>
+  </section>
+
+  <!-- ============ GALERI ============ -->
+  <section id="galeri" class="reveal">
+    <p class="kicker">Bab Dua</p>
+    <h2>Potongan <em>kenangan</em> kita</h2>
+    <p class="sub">Ketuk fotonya untuk memperbesar. Nanti foto aslinya tinggal diganti foto berdua kalian.</p>
+    <div class="polaroids" id="polaroids"></div>
+    <div class="divider">♥</div>
+  </section>
+
+  <!-- ============ ALASAN ============ -->
+  <section id="alasan" class="reveal">
+    <p class="kicker">Bab Tiga</p>
+    <h2>Alasan aku <em>sayang</em> kamu</h2>
+    <p class="sub">Sebenarnya alasannya tidak terhitung. Ini enam yang paling sering muncul di kepalaku — ketuk kartunya untuk membalik.</p>
+    <div class="reasons" id="reasons"></div>
+    <div class="divider">♥</div>
+  </section>
+
+  <!-- ============ PENGHITUNG HARI ============ -->
+  <section id="hari" class="reveal">
+    <p class="kicker">Bab Empat</p>
+    <h2>Sudah selama ini <em>kita</em></h2>
+    <p class="sub">Setiap detik bersamamu dihitung, karena tidak ada satu pun yang mau kulewatkan.</p>
+    <div class="counter-card">
+      <div class="big-days" id="daysNum">0</div>
+      <div class="big-days-label">hari bersamamu</div>
+      <div class="hms">
+        <div><b id="hNum">0</b><span>Jam</span></div>
+        <div><b id="mNum">0</b><span>Menit</span></div>
+        <div><b id="sNum">0</b><span>Detik</span></div>
+      </div>
+      <p id="counterMsg"></p>
+      <div class="date-pick">
+        <label for="startDate">Tanggal jadian kita:</label><br />
+        <input type="date" id="startDate" value="2026-02-14" />
+      </div>
+    </div>
+    <div class="divider">♥</div>
+  </section>
+
+  <!-- ============ METERAN SAYANG ============ -->
+  <section id="meteran" class="reveal">
+    <p class="kicker">Bab Lima</p>
+    <h2>Meteran <em>sayang</em></h2>
+    <p class="sub">Tekan dan tahan tombol hatinya. Kita lihat seberapa besar sayangku — awas, meterannya bisa menyerah.</p>
+    <div class="meter-card">
+      <div class="meter-pct" id="meterPct">0%</div>
+      <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+      <p id="meterMsg">Masih nol… ayo tekan tombolnya.</p>
+      <button class="btn" id="holdBtn" type="button">♥ Tekan &amp; Tahan</button>
+      <div class="row-btns">
+        <button class="btn ghost small" id="meterReset" type="button">Ulangi dari Nol</button>
+      </div>
+    </div>
+    <div class="divider">♥</div>
+  </section>
+
+  <!-- ============ GOMBALAN & KUPON ============ -->
+  <section id="gombal" class="reveal">
+    <p class="kicker">Bab Enam</p>
+    <h2>Gombalan &amp; <em>kupon</em> sayang</h2>
+    <p class="sub">Mesin gombal ini tidak pernah kehabisan kata. Kuponnya boleh ditukar kapan saja, tanpa syarat.</p>
+    <div class="gombal">
+      <p id="gombalText">“Kamu tahu bedanya kamu sama bintang? Bintang jauh di langit, kamu dekat di hati.”</p>
+      <button class="btn small" id="gombalBtn" type="button">♥ Gombalin Aku Lagi</button>
+    </div>
+    <div class="coupons" id="coupons"></div>
+    <div class="divider">♥</div>
+  </section>
+
+  <!-- ============ LINIMASA ============ -->
+  <section id="cerita" class="reveal">
+    <p class="kicker">Bab Tujuh</p>
+    <h2>Cerita <em>kita</em> sejauh ini</h2>
+    <p class="sub">Baru permulaan. Bab-bab berikutnya kita tulis berdua, pelan-pelan, selamanya.</p>
+    <div class="timeline">
+      <div class="t-item">
+        <span class="when">Hari pertama</span>
+        <h3>Pertama kali bertemu</h3>
+        <p>Waktu itu aku belum tahu, orang yang sedang kulihat akan jadi rumah untuk pulang.</p>
+      </div>
+      <div class="t-item">
+        <span class="when">Tidak lama kemudian</span>
+        <h3>Chat sampai larut</h3>
+        <p>Obrolan “sebentar saja” yang berubah jadi jam dua pagi, dan tidak ada yang mau mengakhiri duluan.</p>
+      </div>
+      <div class="t-item">
+        <span class="when">Hari yang kutunggu</span>
+        <h3>Kita resmi jadian</h3>
+        <p>Sejak hari itu, tanggal di kalenderku punya satu hari yang selalu kulingkari dengan hati.</p>
+      </div>
+      <div class="t-item">
+        <span class="when">Hari ini</span>
+        <h3>Kamu membuka halaman ini</h3>
+        <p>Dan aku masih jatuh cinta, sama seperti hari pertama — hanya saja sekarang jauh lebih dalam.</p>
+      </div>
+      <div class="t-item">
+        <span class="when">Selamanya</span>
+        <h3>Bab berikutnya: kita</h3>
+        <p>Apa pun yang datang, selama tanganmu masih kugenggam, semuanya akan baik-baik saja.</p>
+      </div>
+    </div>
+    <div class="divider">♥</div>
+  </section>
+
+  <!-- ============ PERTANYAAN ============ -->
+  <section id="tanya" class="reveal">
+    <span class="deco-sticker spin-slow" style="top:34px;right:3%;font-size:1.9rem;color:var(--pink)" aria-hidden="true">✿</span>
+    <span class="deco-sticker bounce-soft" style="top:70px;left:3%;font-size:1.6rem;color:var(--gold)" aria-hidden="true">♥</span>
+    <p class="kicker">Bab Terakhir</p>
+    <div class="ask-card">
+      <div id="askPart">
+        <h2>Mau jadi <em>pacarku?</em></h2>
+        <p class="sub" style="margin-bottom:0">Pilih dengan jujur ya. Walaupun… tombol satunya agak pemalu.</p>
+        <div id="arena">
+          <button class="btn" id="yesBtn" type="button">Mau ♥</button>
+          <button class="btn" id="noBtn" type="button">Tidak</button>
+        </div>
+        <p id="askMsg"></p>
+      </div>
+      <div id="celebrate">
+        <div class="big-heart pulse-heart">♥</div>
+        <h3>Yesss! Resmi jadi milikku!</h3>
+        <p>Mulai detik ini kamu resmi jadi orang favoritku di seluruh galaksi. Tidak bisa dibatalkan, tidak ada tombol kembali — yang ada cuma kita, selamanya.</p>
+        <div class="row-btns">
+          <button class="btn small" id="againBtn" type="button">♥ Hujan Hati Lagi</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PENUTUP ============ -->
+  <section class="closing reveal">
+    <span class="deco-sticker spin-rev" style="top:26px;left:6%;font-size:1.8rem;color:var(--violet)" aria-hidden="true">✦</span>
+    <span class="deco-sticker spin-slow" style="top:60px;right:6%;font-size:2rem;color:var(--pink)" aria-hidden="true">✿</span>
+    <div class="big-heart pulse-heart">♥</div>
+    <h2>Terima kasih sudah <em>ada</em></h2>
+    <p>Kalau suatu hari kamu merasa lelah, buka lagi halaman ini. Di sini selalu ada seseorang yang sayang kamu, tanpa jeda, tanpa syarat.</p>
+    <div class="row-btns" style="margin-top:0">
+      <button class="btn" id="hugBtn" type="button">Kirim Pelukan ♥</button>
+      <button class="btn ghost" id="topBtn" type="button">Baca dari Awal</button>
+    </div>
+    <p id="hugCount"></p>
+  </section>
+</main>
+
+<footer>Dibuat dengan ♥, khusus untuk Kamu — dari Aku.</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto kenangan diperbesar">
+  <div class="frame">
+    <div id="lightboxArt"></div>
+    <div class="cap" id="lightboxCap"></div>
+  </div>
+  <div class="nav">
+    <button class="btn ghost small" id="lbPrev" type="button">← Sebelumnya</button>
+    <button class="btn small" id="lbClose" type="button">Tutup ♥</button>
+    <button class="btn ghost small" id="lbNext" type="button">Berikutnya →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- langit: bintang + hati melayang ---------- */
+  var sky = $("#sky");
+  for (var i = 0; i < 130; i++) {
+    var st = document.createElement("span");
+    st.className = "star";
+    var sz = (Math.random() * 2.2 + 1).toFixed(1);
+    st.style.width = sz + "px"; st.style.height = sz + "px";
+    st.style.left = (Math.random() * 100) + "%";
+    st.style.top = (Math.random() * 100) + "%";
+    st.style.setProperty("--d", (2 + Math.random() * 3.5).toFixed(2) + "s");
+    sky.appendChild(st);
+  }
+  if (!reduced) {
+    for (var h = 0; h < 12; h++) {
+      var fh = document.createElement("span");
+      fh.className = "float-heart"; fh.textContent = "♥";
+      fh.style.left = (Math.random() * 96) + "%";
+      fh.style.bottom = "-40px";
+      fh.style.fontSize = (12 + Math.random() * 20) + "px";
+      fh.style.animationDuration = (11 + Math.random() * 12) + "s";
+      fh.style.animationDelay = (-Math.random() * 16) + "s";
+      sky.appendChild(fh);
+    }
+    setInterval(function(){
+      if (Math.random() < 0.55) {
+        var sh = document.createElement("span");
+        sh.className = "shoot";
+        sh.style.left = (35 + Math.random() * 60) + "%";
+        sh.style.top = (Math.random() * 30) + "%";
+        sky.appendChild(sh);
+        setTimeout(function(){ sh.remove(); }, 1500);
+      }
+    }, 5200);
+  }
+
+  /* ---------- musik lembut (WebAudio, nada buatan sendiri) ---------- */
+  var audioCtx = null, musicTimer = null, musicOn = false, noteIdx = 0;
+  var melody = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 440.00, 523.25,
+                493.88, 587.33, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25];
+  var bass = [130.81, 174.61, 196.00, 164.81];
+  function playNote(freq, time, dur, vol, type){
+    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type || "sine"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(vol, time + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(time); osc.stop(time + dur + 0.05);
+  }
+  function scheduleStep(){
+    var t = audioCtx.currentTime + 0.06;
+    playNote(melody[noteIdx % melody.length], t, 1.5, 0.075, "sine");
+    playNote(melody[noteIdx % melody.length] * 2, t, 0.9, 0.016, "triangle");
+    if (noteIdx % 4 === 0) playNote(bass[(noteIdx / 4) % bass.length], t, 2.6, 0.05, "sine");
+    noteIdx++;
+  }
+  function setMusic(on){
+    var btn = $("#musicBtn");
+    if (on) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      audioCtx.resume();
+      if (!musicTimer) { scheduleStep(); musicTimer = setInterval(scheduleStep, 620); }
+      musicOn = true;
+    } else {
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      if (audioCtx) audioCtx.suspend();
+      musicOn = false;
+    }
+    btn.classList.toggle("playing", musicOn);
+    btn.setAttribute("aria-pressed", musicOn ? "true" : "false");
+    $("#musicLabel").textContent = musicOn ? "Musik nyala" : "Musik mati";
+  }
+  $("#musicBtn").addEventListener("click", function(){ setMusic(!musicOn); });
+
+  /* ---------- sampul ---------- */
+  $("#openBtn").addEventListener("click", function(){
+    $("#cover").classList.add("gone");
+    document.body.classList.remove("locked");
+    setMusic(true);
+    burstHearts(window.innerWidth / 2, window.innerHeight / 2, 26);
+    setTimeout(startLetter, 900);
+  });
+  $$("[data-scroll]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var el = $(b.getAttribute("data-scroll"));
+      if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    });
+  });
+  $("#topBtn").addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+
+  /* ---------- ledakan & hujan hati ---------- */
+  function burstHearts(x, y, count){
+    if (reduced) return;
+    for (var i = 0; i < count; i++) {
+      var el = document.createElement("span");
+      el.className = "burst-heart"; el.textContent = "♥";
+      var ang = Math.random() * Math.PI * 2, dist = 70 + Math.random() * 190;
+      el.style.left = x + "px"; el.style.top = y + "px";
+      el.style.fontSize = (13 + Math.random() * 24) + "px";
+      el.style.color = ["#ff4d7e", "#ff7aa8", "#ffd9a0", "#9d8cff"][i % 4];
+      el.style.setProperty("--tx", (Math.cos(ang) * dist) + "px");
+      el.style.setProperty("--ty", (Math.sin(ang) * dist - 70) + "px");
+      el.style.setProperty("--rot", (Math.random() * 260 - 130) + "deg");
+      document.body.appendChild(el);
+      (function(node){ setTimeout(function(){ node.remove(); }, 1250); })(el);
+    }
+  }
+  function heartRain(count){
+    if (reduced) count = 0;
+    for (var i = 0; i < count; i++) {
+      var el = document.createElement("span");
+      el.className = "confetti-heart"; el.textContent = "♥";
+      el.style.left = (Math.random() * 98) + "vw";
+      el.style.fontSize = (15 + Math.random() * 30) + "px";
+      el.style.color = ["#ff4d7e", "#ff7aa8", "#ffd9a0", "#9d8cff", "#ffffff"][i % 5];
+      el.style.animationDuration = (2.4 + Math.random() * 2.6) + "s";
+      el.style.animationDelay = (Math.random() * 0.9) + "s";
+      document.body.appendChild(el);
+      (function(node){ setTimeout(function(){ node.remove(); }, 6200); })(el);
+    }
+  }
+
+  /* ---------- surat mengetik ---------- */
+  var letterText =
+    "Kalau kamu membaca ini, berarti kamu sudah membuka halaman kecil yang kubuat khusus untukmu.\n\n" +
+    "Aku cuma mau bilang: terima kasih sudah hadir. Sejak ada kamu, hari-hari biasa jadi terasa istimewa. " +
+    "Tawamu jadi suara favoritku, dan namamu jadi doa yang paling sering kusebut diam-diam.\n\n" +
+    "Aku tidak janji jadi yang sempurna. Tapi aku janji akan selalu memilihmu — di hari baik, di hari buruk, " +
+    "dan di semua hari di antaranya.\n\n" +
+    "Jadi, tetap di sini ya? Di sisiku. Selamanya kalau bisa.";
+  var typeTimer = null, letterStarted = false;
+  function typeLetter(){
+    clearInterval(typeTimer);
+    var body = $("#letterBody"), letter = $("#letter");
+    letter.classList.remove("done");
+    body.textContent = "";
+    var idx = 0;
+    typeTimer = setInterval(function(){
+      idx += 2;
+      body.textContent = letterText.slice(0, idx);
+      if (idx >= letterText.length) finishLetter();
+    }, 34);
+  }
+  function finishLetter(){
+    clearInterval(typeTimer);
+    $("#letterBody").textContent = letterText;
+    $("#letter").classList.add("done");
+  }
+  function startLetter(){ if (!letterStarted) { letterStarted = true; typeLetter(); } }
+  $("#replayLetter").addEventListener("click", typeLetter);
+  $("#skipLetter").addEventListener("click", finishLetter);
+
+  /* ---------- galeri polaroid (ilustrasi SVG buatan sendiri) ---------- */
+  function scene(id, sky1, sky2, inner){
+    return '<svg viewBox="0 0 400 300" role="img" aria-label="Ilustrasi kenangan">' +
+      '<defs><linearGradient id="g' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + sky1 + '"/><stop offset="1" stop-color="' + sky2 + '"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#g' + id + ')"/>' + inner + '</svg>';
+  }
+  var couple = function(x, y, s, color){
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')" fill="' + color + '">' +
+      '<circle cx="-16" cy="-52" r="13"/><path d="M-34 34 q2-58 18-58 q16 0 18 58 z"/>' +
+      '<circle cx="18" cy="-46" r="12"/><path d="M2 34 q2-52 16-52 q14 0 16 52 z"/>' +
+      '<path d="M-2 -34 q10 8 8 18 l-14 2 q-2-12 6-20z"/></g>';
+  };
+  var photos = [
+    { cap: "senja pertama berdua ♥", art: scene(1, "#ff9e7d", "#c9184a",
+      '<circle cx="200" cy="196" r="52" fill="#ffe3b3"/><rect y="212" width="400" height="88" fill="#5b1e4d"/>' +
+      '<path d="M0 212 q60-14 120 0 t120 0 t120 0 t120 0 v88 H0z" fill="#7a2658" opacity=".8"/>' +
+      couple(200, 232, 0.95, "#2b0f2e") +
+      '<path d="M60 70 q8-10 16 0 q8-10 16 0" stroke="#5b1e4d" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<path d="M300 52 q7-9 14 0 q7-9 14 0" stroke="#5b1e4d" stroke-width="3" fill="none" stroke-linecap="round"/>') },
+    { cap: "di bawah bintang yang sama", art: scene(2, "#0d1638", "#3b2a6d",
+      '<circle cx="322" cy="62" r="30" fill="#ffe9c4"/><circle cx="308" cy="54" r="26" fill="#1b2150"/>' +
+      '<circle cx="60" cy="50" r="2.6" fill="#fff"/><circle cx="130" cy="90" r="2" fill="#fff"/>' +
+      '<circle cx="210" cy="40" r="2.4" fill="#fff"/><circle cx="90" cy="140" r="1.8" fill="#fff"/>' +
+      '<circle cx="270" cy="120" r="2" fill="#fff"/><circle cx="360" cy="150" r="2.2" fill="#fff"/>' +
+      '<path d="M0 252 q110-56 210-30 q110 28 190-8 v86 H0z" fill="#120a2e"/>' +
+      couple(196, 246, 0.9, "#05060f") +
+      '<path d="M196 150 c-6-12-26-8-26 4 c0 10 14 16 26 26 c12-10 26-16 26-26 c0-12-20-16-26-4z" fill="#ff4d7e"/>') },
+    { cap: "piknik kecil, bahagia besar", art: scene(3, "#8fd8ff", "#e8fbff",
+      '<circle cx="66" cy="56" r="30" fill="#fff3b0"/>' +
+      '<ellipse cx="300" cy="62" rx="52" ry="18" fill="#ffffff" opacity=".92"/>' +
+      '<ellipse cx="150" cy="92" rx="42" ry="14" fill="#ffffff" opacity=".8"/>' +
+      '<rect y="216" width="400" height="84" fill="#5ec46a"/>' +
+      '<path d="M0 216 q100-22 200 0 t200 0 v84 H0z" fill="#4db25c"/>' +
+      '<g transform="translate(200,252)"><rect x="-78" y="-8" width="156" height="44" rx="6" fill="#ff7aa8"/>' +
+      '<path d="M-78 14 h156 M-40-8 v44 M0-8 v44 M40-8 v44" stroke="#fff" stroke-width="7" opacity=".75"/></g>' +
+      couple(200, 240, 0.82, "#274156") +
+      '<circle cx="96" cy="252" r="7" fill="#ff4d7e"/><circle cx="316" cy="266" r="7" fill="#ffd166"/>' +
+      '<circle cx="338" cy="240" r="6" fill="#ff7aa8"/><circle cx="66" cy="278" r="6" fill="#ffffff"/>') },
+    { cap: "hujan pun jadi romantis", art: scene(4, "#4a5a8a", "#93a7d4",
+      '<g stroke="#dbe7ff" stroke-width="3" stroke-linecap="round" opacity=".75">' +
+      '<path d="M40 20 l-12 34"/><path d="M110 8 l-12 34"/><path d="M300 14 l-12 34"/><path d="M364 30 l-12 34"/>' +
+      '<path d="M70 90 l-12 34"/><path d="M340 100 l-12 34"/><path d="M30 160 l-12 34"/><path d="M376 176 l-12 34"/></g>' +
+      '<rect y="252" width="400" height="48" fill="#33406e"/>' +
+      '<ellipse cx="200" cy="272" rx="120" ry="12" fill="#5a6ea8" opacity=".8"/>' +
+      '<path d="M96 150 a104 104 0 0 1 208 0 q-26-14-52 0 q-26-14-52 0 q-26-14-52 0 q-26-14-52 0z" fill="#ff4d7e"/>' +
+      '<path d="M200 46 v104 q0 20-18 20" stroke="#40222e" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      couple(200, 244, 0.92, "#1d2440")) }
+  ];
+  var polWrap = $("#polaroids");
+  photos.forEach(function(p, i){
+    var fig = document.createElement("figure");
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "polaroid";
+    btn.setAttribute("aria-label", "Perbesar foto: " + p.cap);
+    btn.innerHTML = p.art + "<figcaption>" + p.cap + "</figcaption>";
+    btn.addEventListener("click", function(){ openLightbox(i); });
+    fig.appendChild(btn);
+    polWrap.appendChild(fig);
+  });
+  var lbIndex = 0;
+  function openLightbox(i){
+    lbIndex = (i + photos.length) % photos.length;
+    $("#lightboxArt").innerHTML = photos[lbIndex].art;
+    $("#lightboxCap").textContent = photos[lbIndex].cap;
+    $("#lightbox").classList.add("open");
+  }
+  $("#lbClose").addEventListener("click", function(){ $("#lightbox").classList.remove("open"); });
+  $("#lbPrev").addEventListener("click", function(){ openLightbox(lbIndex - 1); });
+  $("#lbNext").addEventListener("click", function(){ openLightbox(lbIndex + 1); });
+  $("#lightbox").addEventListener("click", function(e){
+    if (e.target === this) this.classList.remove("open");
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") $("#lightbox").classList.remove("open");
+  });
+
+  /* ---------- kartu alasan ---------- */
+  var reasons = [
+    "Senyummu bisa memperbaiki hari terburukku dalam tiga detik.",
+    "Kamu mendengarkan ceritaku, bahkan yang paling tidak penting sekalipun.",
+    "Bersamamu, diam pun terasa nyaman. Tidak perlu berpura-pura.",
+    "Kamu percaya padaku, bahkan saat aku ragu pada diriku sendiri.",
+    "Tawamu adalah lagu favoritku, dan aku tidak pernah bosan mendengarnya.",
+    "Karena di semua versi masa depan yang kubayangkan, selalu ada kamu."
+  ];
+  var rWrap = $("#reasons");
+  reasons.forEach(function(text, i){
+    var card = document.createElement("button");
+    card.type = "button"; card.className = "flip";
+    card.setAttribute("aria-label", "Alasan nomor " + (i + 1) + ", ketuk untuk membalik");
+    card.innerHTML = '<span class="inner">' +
+      '<span class="face front"><span class="num">0' + (i + 1) + '</span><span style="color:var(--rose);font-size:1.4rem">♥</span><small>Ketuk aku</small></span>' +
+      '<span class="face back">' + text + '</span></span>';
+    card.addEventListener("click", function(){
+      card.classList.toggle("flipped");
+      if (card.classList.contains("flipped")) {
+        var r = card.getBoundingClientRect();
+        burstHearts(r.left + r.width / 2, r.top + r.height / 2, 10);
+      }
+    });
+    rWrap.appendChild(card);
+  });
+
+  /* ---------- penghitung hari ---------- */
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function updateCounter(){
+    var val = $("#startDate").value;
+    if (!val) return;
+    var start = new Date(val + "T00:00:00");
+    var diff = Date.now() - start.getTime();
+    var msg = $("#counterMsg");
+    if (diff < 0) {
+      var left = Math.ceil(-diff / 86400000);
+      $("#daysNum").textContent = "0";
+      $("#hNum").textContent = $("#mNum").textContent = $("#sNum").textContent = "00";
+      msg.textContent = "masih " + left + " hari lagi menuju hari istimewa itu…";
+      return;
+    }
+    var days = Math.floor(diff / 86400000);
+    var hrs = Math.floor(diff / 3600000) % 24;
+    var min = Math.floor(diff / 60000) % 60;
+    var sec = Math.floor(diff / 1000) % 60;
+    $("#daysNum").textContent = days.toLocaleString("id-ID");
+    $("#hNum").textContent = pad(hrs);
+    $("#mNum").textContent = pad(min);
+    $("#sNum").textContent = pad(sec);
+    msg.textContent = days >= 365 ? "sudah lebih dari setahun, dan masih berdebar seperti hari pertama."
+      : days >= 100 ? "seratus hari lebih bersamamu, dan aku masih belum bosan."
+      : "dan setiap detiknya adalah detik favoritku.";
+  }
+  $("#startDate").addEventListener("change", updateCounter);
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  /* ---------- meteran sayang ---------- */
+  var meter = 0, holdTimer = null;
+  var meterMsgs = [
+    [0, "Masih nol… ayo tekan tombolnya."],
+    [1, "Baru mulai saja sudah terasa, kan?"],
+    [50, "Setengah jalan. Hatiku mulai berisik."],
+    [100, "Seratus persen! Tapi meterannya masih jalan…"],
+    [250, "Ini sudah melebihi batas wajar manusia."],
+    [500, "Lima ratus persen. Ilmuwan pun bingung."],
+    [800, "Meterannya mulai berasap, sayang."],
+    [1000, "1000%! Meterannya menyerah. Sayangku memang tidak terukur."]
+  ];
+  function renderMeter(){
+    $("#meterPct").textContent = Math.floor(meter) + "%";
+    $("#meterFill").style.width = Math.min(100, meter / 10) + "%";
+    var text = meterMsgs[0][1];
+    meterMsgs.forEach(function(m){ if (meter >= m[0]) text = m[1]; });
+    $("#meterMsg").textContent = text;
+  }
+  function meterStep(){
+    if (meter < 1000) {
+      meter = Math.min(1000, meter + 2.4 + meter / 90);
+      renderMeter();
+      if (meter >= 1000) {
+        var r = $("#holdBtn").getBoundingClientRect();
+        heartRain(70);
+        burstHearts(r.left + r.width / 2, r.top, 30);
+      }
+    }
+  }
+  var holdBtn = $("#holdBtn");
+  function holdStart(e){
+    e.preventDefault();
+    holdBtn.classList.add("holding");
+    meterStep();
+    clearInterval(holdTimer);
+    holdTimer = setInterval(meterStep, 55);
+  }
+  function holdEnd(){
+    holdBtn.classList.remove("holding");
+    clearInterval(holdTimer);
+  }
+  holdBtn.addEventListener("pointerdown", holdStart);
+  holdBtn.addEventListener("pointerup", holdEnd);
+  holdBtn.addEventListener("pointerleave", holdEnd);
+  holdBtn.addEventListener("pointercancel", holdEnd);
+  holdBtn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  $("#meterReset").addEventListener("click", function(){ meter = 0; renderMeter(); });
+  renderMeter();
+
+  /* ---------- gombalan acak ---------- */
+  var gombalan = [
+    "Kamu tahu bedanya kamu sama bintang? Bintang jauh di langit, kamu dekat di hati.",
+    "Kalau sayang itu dosa, aku rela jadi pendosa paling setia.",
+    "Kamu itu seperti Wi-Fi, tanpa kamu aku tidak bisa terhubung dengan bahagia.",
+    "Aku tidak butuh peta, karena semua jalanku selalu menuju kamu.",
+    "Kalau kamu jadi kopi, aku rela begadang selamanya.",
+    "Hujan saja kalah deras dibanding rinduku padamu.",
+    "Kamu bukan matahari, tapi tanpamu hariku gelap.",
+    "Di kamusku, kata “rumah” artinya kamu.",
+    "Kalau cinta itu ujian, aku mau remedial terus asal gurunya kamu.",
+    "Senyummu itu candu, dan aku tidak berniat sembuh."
+  ];
+  var lastGombal = 0;
+  $("#gombalBtn").addEventListener("click", function(e){
+    var next;
+    do { next = Math.floor(Math.random() * gombalan.length); } while (next === lastGombal);
+    lastGombal = next;
+    $("#gombalText").textContent = "“" + gombalan[next] + "”";
+    burstHearts(e.clientX, e.clientY, 12);
+  });
+
+  /* ---------- kupon sayang ---------- */
+  var couponData = [
+    ["Kupon Pelukan", "Berlaku untuk satu pelukan hangat, durasi bebas, tanpa antre."],
+    ["Kupon Traktir Jajan", "Satu jajanan favoritmu, ditraktir penuh olehku. Kapan saja."],
+    ["Kupon Ditemani Cerita", "Aku dengarkan semua ceritamu sampai habis, tanpa main HP."]
+  ];
+  var cWrap = $("#coupons");
+  couponData.forEach(function(c){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "coupon";
+    btn.innerHTML = "<b>♥ " + c[0] + "</b><span>" + c[1] + "</span><span class=\"stamp\">TERPAKAI ♥</span>";
+    btn.setAttribute("aria-label", c[0] + ". Ketuk untuk memakai kupon ini.");
+    btn.addEventListener("click", function(e){
+      if (!btn.classList.contains("used")) {
+        btn.classList.add("used");
+        burstHearts(e.clientX, e.clientY, 18);
+      }
+    });
+    cWrap.appendChild(btn);
+  });
+
+  /* ---------- pertanyaan: tombol Tidak yang lari ---------- */
+  var noBtn = $("#noBtn"), yesBtn = $("#yesBtn"), arena = $("#arena"), askMsg = $("#askMsg");
+  var noTexts = ["Tidak", "Yakin?", "Pikir lagi…", "Jangan dong", "Aku sedih nih", "Masih mau nolak?",
+                 "Tombolnya capek", "Udah, klik Mau saja", "Tidak bisa!", "♥ Mau ♥"];
+  var dodges = 0;
+  function dodge(e){
+    if (e) e.preventDefault();
+    dodges++;
+    var maxX = arena.clientWidth - noBtn.offsetWidth - 4;
+    var maxY = arena.clientHeight - noBtn.offsetHeight - 4;
+    noBtn.style.left = Math.max(2, Math.random() * maxX) + "px";
+    noBtn.style.top = Math.max(2, Math.random() * maxY) + "px";
+    noBtn.style.transform = "none";
+    noBtn.textContent = noTexts[Math.min(dodges, noTexts.length - 1)];
+    var scale = Math.min(1.85, 1 + dodges * 0.11);
+    yesBtn.style.transform = "translateX(-118%) scale(" + scale + ")";
+    askMsg.textContent = dodges >= 8 ? "lihat, tombolnya saja menyerah. klik Mau ya?"
+      : dodges >= 4 ? "tombol “Tidak”-nya pemalu, dia memang tidak mau dipilih."
+      : "eh, tombolnya lari…";
+    if (dodges >= 9) {
+      noBtn.textContent = "♥ Mau ♥";
+      noBtn.onclick = sayYes;
+    }
+  }
+  noBtn.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") dodge(e); });
+  noBtn.addEventListener("pointerdown", function(e){ if (dodges < 9) dodge(e); });
+  noBtn.addEventListener("click", function(e){ if (dodges < 9) dodge(e); });
+
+  function sayYes(){
+    $("#askPart").style.display = "none";
+    $("#celebrate").classList.add("show");
+    heartRain(110);
+    setTimeout(function(){ heartRain(60); }, 900);
+  }
+  yesBtn.addEventListener("click", sayYes);
+  $("#againBtn").addEventListener("click", function(){ heartRain(90); });
+
+  /* ---------- pelukan penutup ---------- */
+  var hugs = 0;
+  $("#hugBtn").addEventListener("click", function(e){
+    hugs++;
+    burstHearts(e.clientX, e.clientY, 24);
+    $("#hugCount").textContent = hugs === 1 ? "satu pelukan terkirim, sampai ke hatimu."
+      : hugs + " pelukan terkirim — dan masih boleh nambah, gratis selamanya.";
+  });
+
+  /* ---------- efek lucu: sparkle melayang di langit ---------- */
+  if (!reduced) {
+    for (var sp = 0; sp < 14; sp++) {
+      var fs = document.createElement("span");
+      fs.className = "float-sparkle";
+      fs.textContent = sp % 3 === 0 ? "★" : "✦";
+      fs.style.left = (Math.random() * 96) + "%";
+      fs.style.bottom = "-40px";
+      fs.style.fontSize = (9 + Math.random() * 13) + "px";
+      fs.style.animationDuration = (9 + Math.random() * 11) + "s";
+      fs.style.animationDelay = (-Math.random() * 15) + "s";
+      sky.appendChild(fs);
+    }
+  }
+
+  /* ---------- maskot kucing + gelembung chat bergantian ---------- */
+  var mascot = $("#mascot"), bubble = $("#mascotBubble");
+  var bubbleTexts = [
+    "hai sayang ♡", "klik aku dong!", "jangan lupa senyum yaa",
+    "scroll terus, ada kejutan!", "kamu lucu banget sih ♡",
+    "ketuk layar di mana aja coba", "pipiku merona nih…",
+    "ada surat buat kamu di bawah", "sayang kamu, titik. ♡"
+  ];
+  var bubbleIdx = 0;
+  function showBubble(text){
+    bubble.textContent = text;
+    bubble.classList.remove("pop");
+    void bubble.offsetWidth;
+    bubble.classList.add("pop");
+  }
+  showBubble(bubbleTexts[0]);
+  setInterval(function(){
+    bubbleIdx = (bubbleIdx + 1) % bubbleTexts.length;
+    showBubble(bubbleTexts[bubbleIdx]);
+  }, 3800);
+  mascot.addEventListener("click", function(){
+    mascot.classList.remove("boing");
+    void mascot.offsetWidth;
+    mascot.classList.add("boing");
+    var r = mascot.getBoundingClientRect();
+    burstHearts(r.left + r.width / 2, r.top + 6, 16);
+    var sayings = ["meong sayang ♡", "hihi, geli!", "lagi dong lagi!", "kamu memang favoritku ♡", "purr… purr… ♡"];
+    showBubble(sayings[Math.floor(Math.random() * sayings.length)]);
+  });
+
+  /* ---------- ketuk layar di mana saja: ledakan hati mini ---------- */
+  var lastTap = 0;
+  document.addEventListener("pointerdown", function(e){
+    if (reduced) return;
+    var now = Date.now();
+    if (now - lastTap < 90) return;
+    lastTap = now;
+    var glyphs = ["♥", "♥", "♡", "✦", "✿"];
+    var colors = ["#ff4d7e", "#ff7aa8", "#ffd9a0", "#9d8cff", "#ffb7cd"];
+    for (var i = 0; i < 6; i++) {
+      var el = document.createElement("span");
+      el.className = "tap-heart";
+      el.textContent = glyphs[i % glyphs.length];
+      var ang = (Math.PI * 2 * i) / 6 + Math.random() * 0.7;
+      var dist = 34 + Math.random() * 46;
+      el.style.left = e.clientX + "px";
+      el.style.top = e.clientY + "px";
+      el.style.fontSize = (12 + Math.random() * 15) + "px";
+      el.style.color = colors[i % colors.length];
+      el.style.setProperty("--tx", (Math.cos(ang) * dist) + "px");
+      el.style.setProperty("--ty", (Math.sin(ang) * dist - 34) + "px");
+      el.style.setProperty("--rot", (Math.random() * 160 - 80) + "deg");
+      document.body.appendChild(el);
+      (function(node){ setTimeout(function(){ node.remove(); }, 1000); })(el);
+    }
+  }, { passive: true });
+
+  /* ---------- sparkle mengikuti guliran ---------- */
+  var lastSpark = 0;
+  window.addEventListener("scroll", function(){
+    if (reduced) return;
+    var now = Date.now();
+    if (now - lastSpark < 170) return;
+    lastSpark = now;
+    for (var i = 0; i < 2; i++) {
+      var el = document.createElement("span");
+      el.className = "scroll-sparkle";
+      el.textContent = i === 0 ? "✦" : "♡";
+      el.style.left = (4 + Math.random() * 92) + "vw";
+      el.style.top = (15 + Math.random() * 70) + "vh";
+      el.style.fontSize = (11 + Math.random() * 15) + "px";
+      if (i === 1) el.style.color = "var(--pink)";
+      document.body.appendChild(el);
+      (function(node){ setTimeout(function(){ node.remove(); }, 900); })(el);
+    }
+  }, { passive: true });
+
+  /* ---------- tombol jelly + kartu bergoyang saat disentuh ---------- */
+  $$("button").forEach(function(b){
+    b.addEventListener("pointerdown", function(){
+      if (reduced || b.id === "mascot" || b.id === "holdBtn" || b.id === "noBtn" || b.id === "yesBtn") return;
+      b.classList.remove("jellying");
+      void b.offsetWidth;
+      b.classList.add("jellying");
+      setTimeout(function(){ b.classList.remove("jellying"); }, 480);
+    });
+  });
+  $$(".polaroid, .coupon").forEach(function(card){
+    card.addEventListener("pointerdown", function(){
+      if (reduced) return;
+      card.classList.remove("wiggling");
+      void card.offsetWidth;
+      card.classList.add("wiggling");
+      setTimeout(function(){ card.classList.remove("wiggling"); }, 580);
+    });
+  });
+
+  /* ---------- animasi muncul saat digulir ---------- */
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    $$(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    $$(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
